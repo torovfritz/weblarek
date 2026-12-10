@@ -1,4 +1,4 @@
-import type { IBuyer } from '../../types/index';
+import type { BuyerValidationErrors, IBuyer } from '../../types/index';
 
 export class Buyer {
   private data: IBuyer = {
@@ -25,8 +25,8 @@ export class Buyer {
     });
   }
 
-  validate(): Partial<Record<keyof IBuyer, string>> {
-    const errors: Partial<Record<keyof IBuyer, string>> = {};
+  validate(): BuyerValidationErrors {
+    const errors: BuyerValidationErrors = {};
 
     if (this.data.payment === '') {
       errors.payment = 'Выберите способ оплаты';
